@@ -91,6 +91,13 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- Integración Testcontainers con JUnit -->
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>testcontainers-junit-jupiter</artifactId>
+			<scope>test</scope>
+		</dependency>
+
 		<!-- Integración Spring Boot + Testcontainers -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
