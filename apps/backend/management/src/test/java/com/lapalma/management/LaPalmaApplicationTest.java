@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.flywaydb.core.Flyway;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+
 
 import com.lapalma.management.config.PostgresTestConfig;
 
