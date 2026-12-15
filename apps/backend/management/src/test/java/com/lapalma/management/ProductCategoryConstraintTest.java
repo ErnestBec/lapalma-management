@@ -17,6 +17,8 @@ import java.util.UUID;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -324,6 +326,38 @@ class ProductCategoryConstraintTest {
 
             }
         }
+
+    }
+
+    @ParameterizedTest 
+    @ValueSource (strings = {"", "  "})
+    void shouldRejectCategoryNameWithOnlySpaces(String invalidName) throws SQLException{
+        String insertCategory = """
+            INSERT INTO lapalma.category (name)
+            VALUES(?)
+            """;
+        
+            try(
+                Connection connection = DriverManager.getConnection(
+                    postgres.getJdbcUrl(),
+                    postgres.getUsername(),
+                    postgres.getPassword()   
+                );
+
+                PreparedStatement preparedStatement = connection.prepareStatement(insertCategory)
+            ){
+                //ARRANGE: Preparar un nombre inválido
+                preparedStatement.setString(1, invalidName);
+
+                //ACT: Intentar insertar la categoría
+                SQLException exception = assertThrows(
+                    SQLException.class, 
+                    ()-> preparedStatement.executeUpdate()
+                );
+
+                //ASSERT: Comprobar que falló por las restricción CHECK
+                assertEquals("23514", exception.getSQLState());
+            }
 
     }
 }
