@@ -11,7 +11,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.flywaydb.core.Flyway;
 
-
 import com.lapalma.management.config.PostgresTestConfig;
 
 @SpringBootTest(classes = ManagementApplication.class)
